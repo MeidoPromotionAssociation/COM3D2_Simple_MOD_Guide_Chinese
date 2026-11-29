@@ -69,12 +69,7 @@ ss 提供一个简单且非侵入式的外部着色器加载器，同时还支�
 
 2. 去这里下载 ShaderServant [https://github.com/krypto5863/COM3D2.ShaderServant](https://github.com/krypto5863/COM3D2.ShaderServant)
 
-```
- 给 COM3D2.5 使用的还没正式发布，需要到 Discord 下载
- 先加入 Discord 频道：https://discord.gg/custommaid
- 然后再打开：https://discord.com/channels/297072643797155840/736350853442699284/1370051971687518408
- 不过你都用 2.5 了，我建议直接用 CMI：https://github.com/krypto5863/COM-Modular-Installer 会更可靠
-```
+COM3D2 下载 1.4 (COM3D2 2.0)，COM3D2 2.5 下载 1.5 (COM3D2 2.5 / 3.x)
 
 4. 去这里下载 CM3D2.Serialization [https://github.com/luvoid/CM3D2.Serialization](https://github.com/luvoid/CM3D2.Serialization)
   
@@ -96,7 +91,7 @@ ss 提供一个简单且非侵入式的外部着色器加载器，同时还支�
 1. 加入 Discord 频道 [https://discord.gg/custommaid](https://discord.gg/custommaid)
 
 2. 打开 [https://discord.com/channels/297072643797155840/736350853442699284/1318388889169166336](https://discord.com/channels/297072643797155840/736350853442699284/1318388889169166336)
-    - 如果你是 2.5，到这里下载 [https://discord.com/channels/297072643797155840/736350853442699284/1370051971687518408](https://discord.com/channels/297072643797155840/736350853442699284/1370051971687518408)
+    - 如果你是 COM3D2.5，到这里下载 [https://github.com/krypto5863/COM3D2.MaterialEditor/](https://github.com/krypto5863/COM3D2.MaterialEditor/)
 
 4. 下载这两个包
     ![图片](https://github.com/user-attachments/assets/0e1d0393-d950-4ab8-a998-31c6b2a2972f)
