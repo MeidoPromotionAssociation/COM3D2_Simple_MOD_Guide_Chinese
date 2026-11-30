@@ -1,7 +1,7 @@
 # COM3D2 中文 MOD 教程
 
 [![CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Guide_Chinese)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask_DeepWiki-blue)](https://deepwiki.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Guide_Chinese)
 [![GitBook](https://img.shields.io/static/v1?message=GitBook&logo=gitbook&logoColor=ffffff&label=%20&labelColor=5c5c5c&color=3F89A1)](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese)
 
 COM3D2 Chinese MOD Tutorial
@@ -184,17 +184,15 @@ https://raw.githubusercontent.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Gu
 
 ### MOD 工具
 
- - 90135 编写的全功能 MOD 制作工具 
+#### COM3D2
+
+ - 90135 编写的全功能 COM3D2 MOD 制作工具 
    - 支持所有 mod 文件格式（.menu、.mate、.pmat、.col、.phy、.psk、.tex、.anm、.model）
    - [https://github.com/MeidoPromotionAssociation/COM3D2_MOD_EDITOR](https://github.com/MeidoPromotionAssociation/COM3D2_MOD_EDITOR)
 
 - 90135 编写的 MeidoSerialization CLI
   - 一个命令行工具，可以转换所有 COM3D2 和 KCES 的文件格式，可以批量
   - [https://github.com/MeidoPromotionAssociation/MeidoSerialization](https://github.com/MeidoPromotionAssociation/MeidoSerialization)
-
-- 90135 编写的 KCES MOD EDITOR
-  -  支持所有 KCES 文件格式
-  - [https://github.com/MeidoPromotionAssociation/KCES_MOD_EDITOR](https://github.com/MeidoPromotionAssociation/KCES_MOD_EDITOR)
 
  - English Modding Tools Pack 英文改装工具包 2024.2.20 版
    - 内含各种各样的工具，其中最重要的是 SybarisArcEditor.exe
@@ -204,6 +202,16 @@ https://raw.githubusercontent.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Gu
    - [https://github.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Guide_Chinese/tree/main/%E7%B4%A0%E6%9D%90%E5%8C%85](https://github.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Guide_Chinese/tree/main/%E7%B4%A0%E6%9D%90%E5%8C%85)
    - [https://discord.com/channels/297072643797155840/865160223118196737/871444415498031145](https://discord.com/channels/297072643797155840/865160223118196737/871444415498031145)
    - [https://www.mediafire.com/file/na4751q6nctytpx/%5BCOM3D2%5DEnglish_Mod_Tools_Pack_2.20.2024.zip/file](https://www.mediafire.com/file/na4751q6nctytpx/%5BCOM3D2%5DEnglish_Mod_Tools_Pack_2.20.2024.zip/file)
+
+#### KCES2 / CRC3D3
+
+- 90135 编写的全功能 KCES MOD 制作工具
+   - 支持所有 KCES mod 文件格式
+   - [https://github.com/MeidoPromotionAssociation/KCES_MOD_EDITOR](https://github.com/MeidoPromotionAssociation/KCES_MOD_EDITOR)
+
+- 90135 编写的 ABA 打包/解包工具
+   - 支持解包、打包 aba 和 ct 文件
+   - [https://github.com/MeidoPromotionAssociation/ABA_EXPLORER](https://github.com/MeidoPromotionAssociation/ABA_EXPLORER)
 
 ### Blender 相关
 
@@ -220,7 +228,7 @@ Blender 是一个开源的建模软件
  - mmtd 版 Blender COM3D2 Converter 插件（必备、推荐）
    - 最新的 Blender 插件，适用最新的 Blender 版本，在 Luv 版本上的基础上添加了很多功能，也进行了完善的测试
    - 自带 中日韩英 语言（Gemini 翻译）
-   - Blender 5.2 使用 v2026.8.21
+   - Blender 5.2 使用 v2026.8.21 或更高版本
    - 更新说明：[https://github.com/mmt3d/Blender-CM3D2-Converter/blob/bl_33/docs/README.new.md](https://github.com/mmt3d/Blender-CM3D2-Converter/blob/bl_33/docs/README.new.md)
    - 安装方法：在 Blender 的"获取扩展"的右上角点"储存库"，然后输入 `https://mmt3d.github.io/blender-extensions/index.json`，保存后搜索 `cm3d2` 即可找到
   
@@ -290,7 +298,6 @@ Blender 是一个开源的建模软件
  - MaterialEditor，简称 ME（类似 AccEX 的工具，但支持额外着色器）
    - `BepInEx\plugins\`
    - [安装教程](https://github.com/90135/COM3D2_Simple_MOD_Guide_Chinese/blob/main/%E9%99%84%E5%BD%95/ShaderServant%20%E5%92%8C%20MaterialEditor%20%E7%9A%84%E5%AE%89%E8%A3%85.md)
-   - [https://discord.com/channels/297072643797155840/736350853442699284/1318388889169166336](https://discord.com/channels/297072643797155840/736350853442699284/1318388889169166336)
 
  - PropMyItem，Inory-S 版（随时随地呼出物品菜单）
    - `BepInEx\plugins\`
@@ -301,7 +308,7 @@ Blender 是一个开源的建模软件
 
  - ModItemExplorer（类似 PropMyItem，随时随地呼出物品菜单）
    - `Sybaris\UnityInjector\`
-   - https://github.com/kidonaru/COM3D2.ModItemExplorer.Plugin
+   - [https://github.com/kidonaru/COM3D2.ModItemExplorer.Plugin](https://github.com/kidonaru/COM3D2.ModItemExplorer.Plugin)
 
  - ShapekeyMaster（用于在游戏内调整形态键）
    - `BepInEx\plugins\`
@@ -332,7 +339,7 @@ Blender 是一个开源的建模软件
 
  - HighHeel-InoryS 版（高跟鞋插件）
    - `BepInEx\plugins\`
-   - [https://github.com/InoryS/COM3D2.HighHeel](https://github.com/InoryS/COM3D2.HighHeel)
+   - [https://github.com/MeidoPromotionAssociation/COM3D2.HighHeel.Plugin](https://github.com/MeidoPromotionAssociation/COM3D2.HighHeel.Plugin)
  
  - BodyCategoryAdd（编辑模式添加身体类别，用于更换体型）
    - `Sybaris\UnityInjector\`
@@ -345,11 +352,12 @@ Blender 是一个开源的建模软件
  - 插件汉化
    - [COM3D2 插件中文翻译](https://huggingface.co/datasets/mollyadams/COM3D2_PLUGIN_CHINESE_TRANSLAT)
    - [COM3D2 游戏汉化](https://huggingface.co/datasets/mollyadams/COM3D2_CHINESE_TRANSLATE)
+   - [JAT翻译插件](https://github.com/MeidoPromotionAssociation/COM3D2.JustAnotherTranslator.Plugin)
 
  - motimoti 博客的插件收集
-   - [https://motimoti3d.jp/blog-entry-590.html](https://motimoti3d.jp/blog-entry-590.html)
-   - [https://motimoti3d.jp/blog-entry-37.html](https://motimoti3d.jp/blog-entry-37.html)
-  
+   - [https://motimoti3d.com/blog-entry-590.html](https://motimoti3d.com/blog-entry-590.html)
+   - [https://motimoti3d.com/blog-entry-37.html](https://motimoti3d.com/blog-entry-37.html)
+
 #### 错误处理插件
 制作 MOD 时总会遇到错误，可以说是必装了
 
