@@ -1,10 +1,10 @@
-# COM3D2 中文 MOD 教程
+# COM3D2 / CRC3D3 / KCES2 中文 MOD 教程
 
 [![CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask_DeepWiki-blue)](https://deepwiki.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Guide_Chinese)
 [![GitBook](https://img.shields.io/static/v1?message=GitBook&logo=gitbook&logoColor=ffffff&label=%20&labelColor=5c5c5c&color=3F89A1)](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese)
 
-COM3D2 Chinese MOD Tutorial
+COM3D2 / CRC3D3 / KCES2 Chinese MOD Tutorial
 
 For other language users, just use [https://immersivetranslate.com/en/](https://immersivetranslate.com/en/)
 
