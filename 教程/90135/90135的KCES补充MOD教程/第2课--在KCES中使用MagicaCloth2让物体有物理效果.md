@@ -1,4 +1,4 @@
-# 第 7 课，在 KCES 中使用 Magica Cloth 2 让物体有物理效果
+# 第 2 课，在 KCES 中使用 Magica Cloth 2 让物体有物理效果
 
 第 6 课讲的是 COM3D2 的摇曳骨（Dynamic Bone + `.phy` / `.col`）。这一课讲 KCES 时代的新东西。
 
@@ -187,13 +187,13 @@ KCES 的裙子用的是 Magica Cloth 2 的 `AutomaticMesh` 连接模式 —— �
 
 最后那条是最硬的门槛：COM3D2.5 里如果角色用的是老 COM3D2 身体，整套 KCES 物理都不会启动，直接退回 `.phy` / `.col`。
 
-**KCES 侧**：不看这些条件，四个部位都无条件建 Magica Cloth 2（KCES1 的情况见开头的对照表）。
+**KCES2 侧**：四个部位识别到相应骨骼后都会初始化 Magica Cloth 2。装备后的画质设置再决定实际运行哪套模拟。KCES1 的情况见开头的对照表。
 
-### ⚠ 坑 5：头发不写 `ver ≥ 300`，Full 画质档下 Magica Cloth 2 会被关掉
+### ⚠ 坑 5：头发在 Full 档会按部件版本切换求解器
 
 这条在 **KCES2 内部也成立**，不是只影响 COM3D2.5，很容易踩。
 
-头发分支会算一个"这是不是 KCES2 型头发"的标记（`ver ≥ 300` 或对象名含 `crc2_`），存进 `IsOriginCRCPhysic`。而画质档位切换时：
+头发的 `ver ≥ 300` 会得到 KCES2 型标记 `IsOriginCRCPhysic`。普通装备时，只有 `ver` 在 `100–199`、头发物理类型为 `NONE` 的分支还会检查模型根对象名是否含 `crc2_` 作为兼容兜底。画质切换会用这个标记。
 
 ```csharp
 Cloth.enabled = 档位 != Stop && (IsOriginCRCPhysic || 档位 != Full);
@@ -201,7 +201,7 @@ Cloth.enabled = 档位 != Stop && (IsOriginCRCPhysic || 档位 != Full);
 
 代进去看：
 
-| 档位 | `ver ≥ 300` 的头发 | `ver < 300` 的老头发 |
+| 档位 | 被判为 KCES2 型的头发 | 其余头发 |
 |---|---|---|
 | `Stop` | 不动 | 不动 |
 | `Simple` | Magica Cloth 2（碰撞降级为 `Point`） | **Magica Cloth 2**（碰撞降级为 `Point`） |
@@ -211,42 +211,88 @@ Cloth.enabled = 档位 != Stop && (IsOriginCRCPhysic || 档位 != Full);
 
 挂件分支不受影响（代码里 `IsOriginCRCPhysic` 直接写死为 `true`）；袖子和裙子有各自的判定，也不看 `ver`。
 
-`ver` 顺便还有别的含义：≥ 200 表示这是 CRC 部件，≥ 300 表示 KCES2 部件。所以写 300 是一石二鸟。
+菜单内部的 `partsVer.item2` 也要保持一致。K1 徽标和旧发型物理文件的 `old_` 前缀看这个字段，装备时选择头发求解器看命令列表里的 `ver`。
 
 <br>
 
-## 三、参数文件
+## 三、游戏如何读取物理参数和碰撞器
 
-| 部位 | 参数文件 | 碰撞器文件 | 一代摇曳骨参数 |
-|---|---|---|---|
-| 头发 | `<物体名>.db2conf` | `<物体名>_col.dbcol` | `<物体名>.dbconf`（**建议做**） |
-| 挂件 | `<物体名>.db2conf` | `<物体名>_col.dbcol` | `<物体名>.dbconf`（可以不做） |
-| 裙子 | `<物体名>.dsb2conf` | 不可自定义 | — |
-| 袖子 | `<物体名>.dsl2conf` | `<物体名>_col.dslcol` | — |
+### 最简单来说
 
-`<物体名>` 就是 Blender 里那个黄色倒三角的名字（和第 6 课的 `.phy` 一样的规则）。
+- 在编辑器里打开 `.model`，看它里面的 **文件名（`Model.fileName`）**，去掉扩展名就是物理文件的基础名
+- 头发和挂件找 `基础名.db2conf` 和 `基础名_col.dbcol`，同时还会查旧摇曳骨的 `基础名.dbconf`
+- **参数和碰撞器分别查找，分别回退。** 可以只做自定义 `.db2conf`，让碰撞器用游戏默认值。也可以只做 `_col.dbcol`，沿用默认的摆动参数
+- 自定义文件打进 MOD 的 `.aba`，由配套的 `.ct` 登记完整文件名。官方的默认文件可以从 `GameData/assets/partsmeta.aba` 取
 
-关于"要不要做 `.dbconf`"：
+下面按 **KCES2 1.36.5** 的读取顺序讲。习惯了 COM3D2 的话，可以对照第 6 课的 `.phy` / `.col` 流程。 [第 6 课　使用摇曳骨让物体有物理效果](../90135的COM3D2简明MOD教程/第6课--使用摇曳骨让物体有物理效果.md)
 
-- **头发建议做**。因为老头发在 `Full` 档会退回一代摇曳骨（见坑 5），而且低画质档也可能用到。
-- **挂件可以不做**。挂件的一代摇曳骨粒子在初始化时被跳过（`particle_setup = false`），实际只有 Magica Cloth 2 在跑，`.dbconf` 里的参数落不到实处。
-- **但 `_col.dbcol` 挂件仍然要做**，因为 Magica Cloth 2 的碰撞器是从它转换来的（见第六节）。
-- 裙子和袖子的一代文件（`.dsbconf` / `.dslconf`）**完全不用做**：`.dslconf` 的加载函数在 KCES1 和 KCES2 里都没有调用方，是死代码；裙子只有在不满足新物理条件时才会读 `.dsbconf`。
+### 一件模型从装备到读取物理
 
-**给 COM3D2.5 用的话命名规则不一样**：COM3D2.5 优先找的是 **`.model` 文件名**，而且 `.db2conf` 没有对象名兜底；`.dslcol` 那边还少了 `_col` 中缀。所以做给 COM3D2.5 的头发挂件，`.db2conf` 要和 `.model` 同名。详见附录。
+1. **读模型。** 执行菜单的 `additem` 时，游戏用命令里的资源名加载 `.model`。例如 `additem hair_f044_90135_kces2.model hairF` 先找这个名字的模型资源。用来查默认物理的 MPN 由菜单类别传入。本例菜单类别为 `hairf`，装备槽名为 `hairF`。
+2. **给模型的根对象取名。** `PartsModelManager.CreateModel` 读出模型内部的 `fileName`，去掉路径和扩展名，再加 `_SM_`。如果 `fileName` 是 `hair_f044_90135_kces2.model`，根对象就叫 `_SM_hair_f044_90135_kces2`。`modelName` 用来定位模型内部的渲染节点，`meshFileName` 用来找网格资源。物理的基础名由前面的 `fileName` 决定。
+3. **检查摇曳骨。** `DynamicBoneMgr` 扫描模型的骨骼层级，用 `_yure_hair_`、`_yure_skirt_`、`_yure_sode` 等规则决定要建哪种物理组件。识别到可用骨链时，取根对象名并去掉 `_SM_`，把结果与对应后缀拼起来查文件。可以回到第一节核对骨骼和层级。
+4. **查资源并读取。** `GameResource` 按拼出的文件名在已挂载资源里查找。读取时先尝试加载 AssetBundle 中的 `TextAsset`，再走游戏的原生文件系统。MOD 可以把物理文件和模型装进同一个包，也可以登记在另一个已加载的包中。游戏按文件是否存在选择下一级。专用文件已存在但解析报错时，先检查它是不是用工具写回的 KCES 原生格式。
 
-### 不给文件会怎样
+把 `additem` 和打包后的模型资源名改成一致，游戏就能按新名字装备这个模型。**只要模型内部还写着 `hair_f044.model`，物理就仍会找 `hair_f044.db2conf` 等旧名字。** 改名时先在编辑器里确认 `fileName`，再核对下面几个文件。
 
-不会没有物理。游戏的兜底链是：
+~~~text
+菜单 additem                         hair_f044_90135_kces2.model
+.model 内部 fileName                 hair_f044_90135_kces2.model
+运行时根对象                         _SM_hair_f044_90135_kces2
+专用 Magica Cloth 2 参数             hair_f044_90135_kces2.db2conf
+专用头身碰撞器                        hair_f044_90135_kces2_col.dbcol
+专用旧摇曳骨参数                      hair_f044_90135_kces2.dbconf
+~~~
 
-```
-<物体名>.db2conf
-  → default_<mpn>.db2conf     （比如 default_hairf.db2conf）
-    → default_yure.db2conf
-      → 代码里硬编码的一段测试用 JSON
-```
+### 头发和挂件的默认文件怎么选
 
-所以**只要骨骼名字对了就能动**，这是最省事的起步方式。先跑通再谈调参。
+装备时，游戏先查 `.dbconf` 和 `_col.dbcol`，初始化 Magica Cloth 2 后再查 `.db2conf`。找到碰撞器以后，头发和挂件会把支持的类型转给 Magica Cloth 2。玩家的物理档位决定最终由哪套模拟驱动骨骼。
+
+以 **`ver 300` 的普通前发**为例，三个文件各走各的查找链。从左向右找，遇到存在的文件就选它来读取。
+
+| 用途 | 专用文件 | 缺失时按顺序查找 |
+|---|---|---|
+| Magica Cloth 2 参数 | `基础名.db2conf` | `default_hairf.db2conf` → `default_yure.db2conf` → 游戏内置测试参数 |
+| 头身碰撞器 | `基础名_col.dbcol` | `default_hairf_col2.dbcol` → `default_hairf_col.dbcol` → `default_yure_col.dbcol` |
+| 旧摇曳骨参数 | `基础名.dbconf` | `default_hairf.dbconf` → `default_yure.dbconf` |
+
+默认文件里的 `hairf` 来自部件的小写 MPN。下面这些文件可以在原版 `partsmeta.aba` 里找到。
+
+| MPN | 默认 Magica Cloth 2 参数 | 新版头发优先查的默认碰撞器 |
+|---|---|---|
+| `hairf`（前发） | `default_hairf.db2conf` | `default_hairf_col2.dbcol` |
+| `hairr`（后发） | `default_hairr.db2conf` | `default_hairr_col2.dbcol` |
+| `hairs`（侧发） | `default_hairs.db2conf` | `default_hairs_col2.dbcol` |
+| `hairt`（附加发） | `default_hairt.db2conf` | `default_hairt_col2.dbcol` |
+
+普通摇曳骨挂件也会按 `default_<mpn>` 查找，碰撞器的槽位默认名用 `default_<mpn>_col.dbcol`。槽位文件缺失时，就会查对应的 `default_yure` 通用文件。新版头发的 `col2` 只插在**槽位默认碰撞器**这一步。自定义碰撞器仍然写 `基础名_col.dbcol`。
+
+<details>
+<summary>旧发型和男性发型的文件名变体</summary>
+
+- **`old_`** 取决于游戏查到的菜单的 `partsVer.item2`，值在 `100–199` 时适用。专用文件先看 `old_基础名.xxx` 是否存在，存在就选它。走槽位默认文件时，直接查带 `old_` 的名字，例如 `old_default_hairf.db2conf`。若该默认文件缺失，就跳到 `default_yure.db2conf`，`.dbconf` 和 `_col.dbcol` 同理。
+- **`_man`** 放在扩展名前。对男性角色，`.dbconf` 和 `_col.dbcol` 的专用与槽位默认候选名都会试 `_man`，有这个文件才选它。对 `.db2conf`，只有查到的菜单文件名含 `_mhair_` 时，才对槽位默认候选名试 `_man`。例如 `default_hairr_man.db2conf`。
+- **`col2` 和 `_man` 一起用时**，先找存在的 `col2` 变体，再对选中的名字试 `_man`。例如默认后发碰撞器可以落到 `default_hairr_col2_man.dbcol`。
+- **子部件菜单怎么找**。游戏优先取当前槽正在试穿的菜单，否则取已装备的菜单。主菜单名为空时，才去子槽里找匹配的菜单。`.db2conf` 还可以用规范化后的名字匹配子槽，例如去掉 `_i_` 或左右后缀。这个匹配是为了读菜单属性，物理文件的基础名仍取模型根对象。
+
+</details>
+
+### 裙子和袖子用同一个基础名，后缀不同
+
+| 部位 | 先试专用文件 | 找不到时 |
+|---|---|---|
+| 新裙子参数 | `基础名.dsb2conf` | `default_skirt.dsb2conf` → 游戏内置测试参数 |
+| 旧裙子参数 | `基础名.dsbconf` | `default_skirt.dsbconf`。旧裙子物理分支才查这类文件 |
+| 袖子参数 | `基础名.dsl2conf` | `default_sleeve.dsl2conf` |
+| 袖子碰撞器 | `基础名_col.dslcol` | `default_sleeve_col.dslcol` |
+
+裙子的碰撞器由游戏代码生成。在 KCES2 中，袖子的参数使用 `.dsl2conf`。如果做的是 COM3D2.5 导入包，注意它的袖子碰撞器用 `基础名.dslcol`，KCES2 这里带 `_col`。两边的路径细节见附录。 [KCES 物理文件格式速查](<../../../附录/KCES 物理文件格式速查.md>)
+
+### 实操从默认值起步
+
+新头发先写 `ver 300`，保留原版或符合命名规则的骨链，装备后在 Full 档试摆动。要单独调前发，就从 `partsmeta.aba` 取 `default_hairf.db2conf` 和 `default_hairf_col2.dbcol`，分别改成你模型对应的专用名字。第三课的 `f044` 测试包带了专用的 `.db2conf` 和 `_col.dbcol`，旧参数文件则回退到 `default_hairf.dbconf`。旧头发在 Full 档用到旧摇曳骨时，可以用同样的方法为那套模拟单独调 `.dbconf`。挂件的旧参数通路和两种碰撞器的用法可结合第五、六节看。
+
+在解包目录中，把原生物理文件放在 `TextAsset/` 再打包。编辑时用 `convert2json` 导出，改完用 `convert2mod` 写回。`.db2conf` 原生文件有长度前缀，内部是 LZ4 MessagePack 包装的 JSON 字符串。`_col.dbcol` 包装的是碰撞器对象。两种都要把写回的原生文件交给打包工具。
 
 <br>
 
@@ -360,8 +406,8 @@ Magica Cloth 2 的碰撞器**不是**从 `.db2conf` 的 JSON 里读的（那个�
 
 | 文件 | 给谁用 |
 |---|---|
-| `<物体名>_col.dbcol` | 头发 / 挂件 |
-| `<物体名>_col.dslcol` | 袖子 |
+| `<基础名>_col.dbcol` | 头发 / 挂件 |
+| `<基础名>_col.dslcol` | 袖子 |
 
 两者**内部格式完全一样**（同一个 `DynamicBoneColliderData`），差别在游戏怎么用它们。先看头发挂件的 `.dbcol`：
 
@@ -406,17 +452,17 @@ Magica Cloth 2 的碰撞器**不是**从 `.db2conf` 的 JSON 里读的（那个�
 
 ## 七、怎么确认它真的加载了
 
-没有 DynBoneEdit 那种游戏内界面，所以只能看**日志**。游戏在物理加载失败时会打出很具体的日语提示，认几条就够用了：
+可以先用 `inspectKcesCatalog` 检查模组的 `.ct` 是否登记了预期的文件名，再看游戏的 `Player.log`。下面几条日志能定位不同的失败环节。
 
 | 日志里出现 | 含义 | 怎么办 |
 |---|---|---|
-| `MagicaCloth2物理の挙動設定ファイル[xxx]が存在しませんでした（デフォルトもない）テスト用設定を読み込みます` | 你的 `.db2conf` 和所有默认文件都没找到，现在用的是代码里硬编码的测试参数 | 文件名对不上。检查是不是该用对象名而不是 `.model` 名 |
-| `にMagicaCloth2物理用の設定ファイルがありません。テスト用設定を適用します。` | 裙子的 `.dsb2conf` 没找到 | 同上 |
+| `MagicaCloth2物理の挙動設定ファイル[xxx]が存在しませんでした（デフォルトもない）テスト用設定を読み込みます` | 你的 `.db2conf` 和所有默认文件都没找到，现在用的是代码里硬编码的测试参数 | 查看 `.model` 内部的 `fileName`，核对拼出的文件名和 `.ct` 索引 |
+| `にMagicaCloth2物理用の設定ファイルがありません。テスト用設定を適用します。` | 裙子的专用和默认 `.dsb2conf` 都没找到 | 按第三节核对文件名和索引 |
 | `のmenuがみつかりませんでした（ボーン名：…）髪の場合正しい物理設定ファイルが読み込めなくなっている場合があります` | 找不到部件对应的 `.menu`，头发可能读错物理文件（KCES2 1.36.0 新增的提示） | 检查 `.menu` 和 `.model` / 对象名的对应关系 |
-| `モデル名の正規化解決を行いました: menu:…` | 名字没精确匹配上，游戏用规范化后的名字兜底成功了（1.36.0 新增的兜底） | 能用，但建议把名字改对 |
+| `モデル名の正規化解決を行いました: menu:…` | 用规范化后的名字匹配到了子槽菜单 | 这条日志说明菜单找到了。专用物理是否命中，要核对日志里的 `partsName` 和索引 |
 | `xxx は存在しません` | 连默认文件都加载失败 | 一般是打包/命名问题 |
 
-**没有任何日志**通常意味着骨骼名字根本没被识别 —— 摇曳骨组件都没建起来，自然不会有加载日志。这时候回去查第一节的命名规则。
+成功加载专用文件，或回退后成功加载默认文件，通常都没有提示。物体不动时，先核对第一节的骨骼规则和物理档位。要区分专用配置和默认配置，可以临时只改一个容易看出差异的参数，再用同一角色和动作在 Full 档对照。默认文件会缓存，重新打包后重启游戏再检查。
 
 日志文件是 Unity 标准的 `Player.log`，Windows 上一般在 `%USERPROFILE%\AppData\LocalLow\<公司名>\<产品名>\` 下（具体文件夹名以你的安装为准，我没有逐一确认）。
 
@@ -450,7 +496,7 @@ Magica Cloth 2 的碰撞器**不是**从 `.db2conf` 的 JSON 里读的（那个�
 
 KCES 的 MOD 制作整体上还在摸索期，这一课先把物理这块已经确认的信息记下来。
 
-MOD 的整体结构（打包、`.menuassets` / `.model` 这些格式、MOD 放哪、和 COM3D2 的全面对照）见 [第 8 课](./第8课--KCES的MOD结构和与COM3D2的区别.md)。
+MOD 的整体结构（打包、`.menuassets` / `.model` 这些格式、MOD 放哪、和 COM3D2 的全面对照）见 [第 1 课](./第1课--KCES的MOD结构和与COM3D2的区别.md)。
 
 物理这块接下来要研究的：
 
