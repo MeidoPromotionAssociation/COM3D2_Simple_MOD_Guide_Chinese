@@ -141,6 +141,10 @@ https://raw.githubusercontent.com/MeidoPromotionAssociation/COM3D2_Simple_MOD_Gu
   - [第 5 课，做一双 HighHell 插件高跟鞋](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese/jiao-cheng/90135/90135-de-com3d2-jian-ming-mod-jiao-cheng/di-5-ke-zuo-yi-shuang-highhell-cha-jian-gao-gen-xie)
   - [第 6 课，使用摇曳骨让物体有物理效果](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese/jiao-cheng/90135/90135-de-com3d2-jian-ming-mod-jiao-cheng/di-6-ke-shi-yong-yao-ye-gu-rang-wu-ti-you-wu-li-xiao-guo)
 
+- 90135 的 KCES 补充 MOD 教程
+  - [第1课--KCES的MOD结构和与COM3D2的区别](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese/jiao-cheng/90135/90135-de-kces-bu-chong-mod-jiao-cheng/di-1-ke-kces-de-mod-jie-gou-he-yu-com3d2-de-qu-bie)
+  - [第 2 课，在 KCES 中使用 Magica Cloth 2 让物体有物理效果](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese/jiao-cheng/90135/90135-de-kces-bu-chong-mod-jiao-cheng/di-2-ke-zai-kces-zhong-shi-yong-magicacloth2-rang-wu-ti-you-wu-li-xiao-guo)
+  - [第 3 课　将 KCES1 头发移植到 KCES2 并拥有新的物理效果](https://90135.gitbook.io/com3d2_simple_mod_guide_chinese/jiao-cheng/90135/90135-de-kces-bu-chong-mod-jiao-cheng/di-3-ke-jiang-kces1-tou-fa-yi-zhi-dao-kces2-bing-yong-you-xin-de-wu-li-xiao-guo)
 
 ### 流转的四季
 
