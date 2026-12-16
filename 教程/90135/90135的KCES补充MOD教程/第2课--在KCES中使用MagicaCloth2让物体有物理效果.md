@@ -1,6 +1,8 @@
 # 第 2 课，在 KCES 中使用 Magica Cloth 2 让物体有物理效果
 
-第 6 课讲的是 COM3D2 的摇曳骨（Dynamic Bone + `.phy` / `.col`）。这一课讲 KCES 时代的新东西。
+COM3D2 第 6 课讲的是 COM3D2 的摇曳骨（Dynamic Bone + `.phy` / `.col`）。
+
+这一课讲 KCES 时代的新东西。
 
 先说明一下这堆名字的关系，不然后面会晕：
 
