@@ -11,6 +11,7 @@
 - 第一次解包、改 JSON、打包可以先看 [第 1 课　KCES 的 MOD 结构](./第1课--KCES的MOD结构和与COM3D2的区别.md)
 - 摇曳骨命名和物理参数可查 [Magica Cloth 2 教程](./第2课--在KCES中使用MagicaCloth2让物体有物理效果.md) 和 [KCES 物理文件格式速查](<../../../附录/KCES 物理文件格式速查.md>)
 - 命令编号和参数可查 [KCES menu 命令文档](<../../../附录/KCES menu 命令文档.md>)。本课的 JSON 字段以 MeidoSerialization 的编辑格式为准
+- 安装此插件可以热重载 CT 和 ABA  [https://github.com/MeidoPromotionAssociation/KCES2.AbaReadMoreFloder.Plugin](https://github.com/MeidoPromotionAssociation/KCES2.AbaReadMoreFloder.Plugin)
 
 ## 一、解包和确认原件
 
