@@ -1,7 +1,12 @@
 在 COM3D2 中 .asset_bg 本质上是使用 Unity 5.6.4f1 打包生成的标准 Unity AssetBundle 文件，然后手动修改后缀名并配合插件加载。
 
+一般作为背景或者是场景道具使用
+
 Unity 能够向下兼容自己版本以及更低版本的 AssetBundle，所以 COM3D2.5 能够用 Unity 2022.3.62f2 以及更低版本打包的 .asset_bg，而 COM3D2 就只能使用 Unity 5.6.4f1 打包
- 
+
+使用方法什么的参考 [如何玩场景MOD - ShaderServant 如何玩场景](https://github.com/90135/COM3D2_GUIDE_CHINESE/blob/main/%E5%A6%82%E4%BD%95%E7%8E%A9%E5%9C%BA%E6%99%AFMOD%20-%20ShaderServant%20%E5%A6%82%E4%BD%95%E7%8E%A9%E5%9C%BA%E6%99%AF.md)
+
+<br>
 
 以下是简易的制作与打包步骤：
 
