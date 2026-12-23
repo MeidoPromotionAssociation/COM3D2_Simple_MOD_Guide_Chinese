@@ -500,3 +500,18 @@ Magica Cloth 2 的碰撞器**不是**从 `.db2conf` 的 JSON 里读的（那个�
 | 必须的 `.menu` 声明 | 无 | `ver ≥ 300`、裙子 `skirt_phys 2` |
 
 <br>
+
+
+## 从 KCES2 导入的东西在 COM3D2.5 中没有物理效果
+
+检查下有没有安装
+
+- COM3D2.ShapekeyMaster.Plugin.dll
+- COM3D2.ExtendedPresetManagement.dll
+
+这两个插件会导致 MagicaCloth2 失效，作者已弃坑，所以需要到这里下载修复版
+
+- https://github.com/InoryS/COM3D2.ShapekeyMaster
+- https://github.com/InoryS/COM3D2.ExtendedPresetManagement
+
+
