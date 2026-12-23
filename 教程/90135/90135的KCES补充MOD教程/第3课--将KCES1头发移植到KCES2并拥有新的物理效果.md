@@ -202,6 +202,7 @@ gradacolordef
 
 想把第一层阴影变淡，直接调 `1影` 的强度，或者降低 `_s1.png` 的 Alpha。组号和组内顺序按示例保留。
 
+在 KCES MOD EDITOR 里可以按下面的命令列表填写。接着是两条 `tex` 和五条合成命令的 JSON 写法。
 
 ![テクスチャセット合成命令的写法，_s1 与 _s2 的叠加顺序分别是 100 和 200](image/menu-texture-set-s1-s2.png)
 
