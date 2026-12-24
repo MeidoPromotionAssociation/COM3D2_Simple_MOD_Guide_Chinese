@@ -302,10 +302,6 @@ KCES2 1.36.5 的头发 **Full** 档会根据部件版本选择模拟。旧 `f044
 
 刚刚我们设置了 `ver 300` 了，所以开了 Magica Cloth 2。这时就算不改其他的东西，也能自动让物理变得更好一点。
 
-但是想要更好还得改 mmesh + model，加骨骼，加顶点。
-
-我还没加，等我加了再来更新教程
-
 <br>
 
 想让这款发型能单独调参，就在 `GameData/assets/partsmeta.aba` 里取下列文件，复制一份，改名，放进打包目录的 `TextAsset/`，并换成移植版模型的基础名。
@@ -321,6 +317,50 @@ KCES2 1.36.5 的头发 **Full** 档会根据部件版本选择模拟。旧 `f044
 - 参数和碰撞器分别查找，分别回退默认文件。 可以只做自定义 `.db2conf`，让碰撞器用游戏默认值。也可以只做 `_col.dbcol`，沿用默认的摆动参数。
 - 比如 foobar.model 里面的文件名是 `barfoo.model` 那么基础名就是 `barfoo` ，对应文件 `barfoo.db2conf`、`barfoo_col.dbcol`
 - 详情请看[第二课](./第2课--在KCES中使用MagicaCloth2让物体有物理效果.md)
+
+## 调整模型
+
+虽然我们已经用上 magickcloth2 了 但是你会发现效果非常一般，这是因为老模型的网格和骨骼都比较少。
+
+于是我们来改模型，使用 ABA_MOD_EXPLORER，对 公告的 f044_90135_kces2.model 使用转换 glb
+
+转换后得到 f044_90135_kces2.gbl 拖进 Blender
+
+![Blender 导入 glTF 时，“猜测原始绑定姿态”必须取消勾选](image/blender-import-guess-bind-pose.png)
+
+![Blender 导入选项里骨骼方向选“克制（平均）”，取消后自行修改骨骼](image/blender-import-bone-direction.png)
+
+切到透视模式可以看到，骨骼实在是少的可怜
+
+![f044 移植版前发的骨骼链十分稀疏，只有 Hair_F 下每链两根参与蒙皮](image/blender-f044-sparse-bones.png)
+
+作为对比，我们找一个  KCES2 的头发 r235，简直不要太明显
+
+![KCES2 后发 r235 的骨骼链又密又长，数量远多于 f044](image/blender-r235-reference-bones.png)
+
+![r235 的网格细分密集，选中后显示为整片橙色](image/blender-r235-dense-mesh.png)
+
+由于这是一个官方头发，基本的东西已经做好了，否则就要自己处理一下
+
+所以呢，我们直接选中网格点细分，然后选中骨骼多细分几次
+
+![Blender 骨架编辑菜单中的“细分”命令会把所选骨骼打散为小骨骼链](image/blender-armature-subdivide-menu.png)
+
+![细分后的 f044 骨骼链，每根发束都有多段骨骼](image/blender-f044-subdivided-bones.png)
+
+细分好后注意骨骼命名要改一下，详见上一章
+
+![骨骼层级中 _yure_hair_h_F01a 到 F01h 的命名与新增的中间骨](image/blender-bone-hierarchy-rename.png)
+
+然后哪些什么 nub 的 nub 骨可以删掉了，不需要
+
+导出的时候注意设置
+
+![导出 glTF 时勾选“形态键法向”和“形态键切向”](image/blender-export-shape-key-normals.png)
+
+![导出 glTF 时网格要勾选 UV、法向和切向](image/blender-export-uv-normals-tangents.png)
+
+然后用 gltf2model 命令或者 ABA_EXPLORER 转换回去
 
 ### 穿头、穿脸要改哪个文件
 
@@ -350,6 +390,20 @@ KCES2 从 `.dbcol` 转换普通胶囊、球和随体型变化的胶囊，同时�
 - **保护范围偏到另一边**，改 `localPosition` 或 `center`。前者是以绑定骨骼为基准的碰撞器位置，后者是碰撞器自身坐标下的中心偏移。胶囊沿 `direction` 指定的本地轴伸展，`height` 是轴向段的长度，两端半径另外计入轮廓。
 - **Stop 档也有重叠**，先检查原网格、权重和头型适配。只有运动时穿模就回到 Full 档，分辨是碰撞器覆盖不足，还是发片伸出模拟骨链太远。
 - **前发和后发互相穿**，要看发片之间的碰撞。这套配置有头身碰撞，`selfCollisionConstraint.selfMode` 和 `syncMode` 都是 `0`，前后发采用各自的模拟。先检查两件发型的静态重叠和运动范围。
+
+报错这种说明哪里名字填错了，没加载到对应的物品
+
+```
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+(wrapper dynamic-method) TBodySkin.DMD<TBodySkin::Load>(TBodySkin,MPN,PropBase,UnityEngine.Transform,UnityEngine.Transform,System.Collections.Generic.Dictionary`2<string, TBody/BoneShare>,string,string,TBody/SlotID,string,int,string,int,bool,int,TBodySkin/SplitParam,Parts.Menu/TargetBodyType,int)
+TBody.AddItem (MPN mpn, System.Int32 subno, TBody+SlotID slotId, PropBase prop, System.String filename, System.String AttachSlot, System.String AttachName, System.Boolean f_bTemp, System.Int32 version, MPN parentMPN, TBodySkin+SplitParam splitParam, Parts.Menu+TargetBodyType targetBodyType, System.Int32 skirt_phys_ver) (at <18681162336f43eabef32c4ab888a849>:0)
+PartsMenuManager.Exec (Parts.Menu menu, Maid maid, System.Boolean temp, PropBase propBase, MPN parentMPN, Parts.Menu+DEFINE defines) (at <18681162336f43eabef32c4ab888a849>:0)
+PartsMenuManager.Exec (System.String menuFile, Maid maid, System.Boolean temp, PropBase prop, MPN parentMPN, Parts.Menu+DEFINE defines) (at <18681162336f43eabef32c4ab888a849>:0)
+(wrapper dynamic-method) Maid.DMD<Maid::ProcItem>(Maid,MaidProp)
+(wrapper dynamic-method) Maid.DMD<Maid::AllProcPropSeq>(Maid)
+(wrapper dynamic-method) Maid.DMD<Maid::Update>(Maid)
+```
 
 ### 碰撞合适以后再调整摆动
 
@@ -388,10 +442,11 @@ KCES2 发色界面会根据已装备的头发类型裁剪预设层，检查联�
 
 ## 成品
 
-![alt text](image/chenping1.png)
+![KCES2 编辑器中装上移植前发后的整体效果，左侧可见新前发条目与颜色变体](image/kces2-editor-front-hair-preview.png)
 
-![alt text](image/chengping2.png)
+![KCES2 编辑器“毛房设置”与颜色变体界面，可单独调每束头发的颜色](image/kces2-editor-hair-bundle-color-panel.png)
 
+![成品发型换上深色发色后的斜侧面效果](image/f044-kces2-final-result.png)
 
 # 从 COM3D2 文件移植到 KCES2
 
