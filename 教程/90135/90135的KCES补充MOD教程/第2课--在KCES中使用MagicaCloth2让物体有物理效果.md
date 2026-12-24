@@ -128,6 +128,8 @@ _yure_soft_\d\da
 
 顺带一提，这三个模式是**短路**的：只要 `_A_yure_` 先找到了骨骼，后面两个正则就根本不会跑。
 
+官方头发一般是这样命名的 `_yure_hair_h_F01a → _yure_hair_h_F01b → _yure_hair_h_F01c` → _yure_hair_h_F01d` 另一条骨骼  `_yure_hair_h_F02a → _yure_hair_h_F02b → _yure_hair_h_F02c` → _yure_hair_h_F02d` 
+
 ### ⚠ 坑 2：头发的根骨骼必须是兄弟
 
 头发走的是 `SearchRootBoneList`，它**只扫判定骨骼父节点的直接子级**。所以每一束头发的根骨骼要挂在同一个父骨骼下面，成为兄弟关系。不能这一束挂在 A 下面、那一束挂在 B 下面。
